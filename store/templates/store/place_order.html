@@ -1,0 +1,36 @@
+<!-- <form method="post" action="{% url 'place_order' %}">
+  {% csrf_token %}
+  <input type="text" name="first_name" placeholder="First Name" required><br>
+  <input type="text" name="last_name" placeholder="Last Name" required><br>
+  <input type="email" name="email" placeholder="Email" required><br>
+  <input type="text" name="phone" placeholder="Phone" required><br>
+  <textarea name="address" placeholder="Address" required></textarea><br>
+  <input type="text" name="city" placeholder="City" required><br>
+  <input type="text" name="pincode" placeholder="Pincode" required><br>
+   <input type="number" name="amount" placeholder="Amount" required>
+
+  <select name="payment_method" required>
+    <option value="Razorpay">Razorpay</option>
+  </select><br>
+
+  
+
+  <button type="submit">Place Order</button>
+</form>
+a
+
+{% if razorpay_order_id %}
+<script src="https://checkout.razorpay.com/v1/checkout.js"
+        data-key="{{ razorpay_merchant_key }}"
+        data-amount="{{ amount|floatformat:0 }}"
+        data-currency="INR"
+        data-order_id="{{ razorpay_order_id }}"
+        data-buttontext="Pay with Razorpay"
+        data-name="Mobile Shop"
+        data-description="Order Payment"
+        data-image=""
+        data-prefill.name="{{ order.first_name }}"
+        data-prefill.email="{{ order.email }}"
+        data-theme.color="#3399cc">
+</script>
+{% endif %} -->

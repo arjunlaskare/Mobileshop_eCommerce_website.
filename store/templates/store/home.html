@@ -1,0 +1,34 @@
+{% extends 'store/main.html' %}
+{% load static %}
+
+{% block content %}
+   {% include 'store/slider.html' %}
+
+   <!-- Banner -->
+   <div class="container-fluid p-5 bg-primary text-white text-center">
+       <h1>Welcome to Mobile Shop</h1>
+       <p>Your One-Stop Destination for the Latest Smartphones</p>
+   </div>
+
+   <!-- Featured Products -->
+   <div class="container my-5">
+       <h2 class="mb-4 text-center">Featured Products</h2>
+       <div class="row">
+           {% for product in products %}
+           <div class="col-md-3 mb-3">
+               <div class="card h-100">
+                   <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 400px; object-fit: cover;">
+                   
+                   <div class="card-body">
+                       <h5 class="card-title">{{ product.name }}</h5>
+                       <p class="card-text">₹{{ product.price }}</p>
+                       <a href="{% url 'add_to_cart' product.id %}" class="btn btn-success">Add to Cart</a>
+                   </div>
+               </div>
+           </div>
+           {% empty %}
+           <p class="text-center">No products available.</p>
+           {% endfor %}
+       </div>
+   </div>
+{% endblock %}

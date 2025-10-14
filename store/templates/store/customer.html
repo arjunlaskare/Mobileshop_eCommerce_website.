@@ -1,0 +1,119 @@
+{% extends 'store/main.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    body {
+        background-color: #f8f9fa;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .profile-card {
+        background: #fff;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        margin-top: 40px;
+    }
+
+    .profile-title {
+        font-size: 28px;
+        font-weight: bold;
+        color: #343a40;
+    }
+
+    .info-label {
+        font-weight: 600;
+        color: #555;
+    }
+
+    .order-card {
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        padding: 15px;
+        margin-bottom: 15px;
+        background: #fff;
+    }
+
+    .btn-custom {
+        border-radius: 8px;
+    }
+</style>
+
+<div class="container mt-5">
+    <!-- UPI Payment History -->
+    <h4 class="mb-3">UPI Payment History</h4>
+    {% if payments %}
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>UPI ID</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for payment in payments %}
+                        <tr>
+                            <td>{{ payment.transaction_id }}</td>
+                            <td>{{ payment.upi_id }}</td>
+                            <td>₹{{ payment.amount }}</td>
+                            <td>{{ payment.status }}</td>
+                            <td>{{ payment.date_paid|date:"d M Y, h:i A" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p>No UPI payments found.</p>
+    {% endif %}
+
+    <!-- Customer Profile & Orders -->
+    <div class="row justify-content-center">
+        <div class="col-md-10 profile-card">
+            <div class="row">
+                <!-- Customer Info -->
+                <div class="col-md-6">
+                    <h3 class="profile-title mb-3">Customer Profile</h3>
+                    <p><span class="info-label">Name:</span> {{ customer.name }}</p>
+                    <p><span class="info-label">Email:</span> {{ customer.email }}</p>
+                    <p><span class="info-label">Phone:</span> {{ customer.phone }}</p>
+
+                    <a href="{% url 'update-profile' %}" class="btn btn-primary btn-custom mt-2">Update Profile</a>
+                    <a href="{% url 'logout' %}" class="btn btn-danger btn-custom mt-2 ms-2">Logout</a>
+                </div>
+
+                <!-- Recent Orders -->
+                <div class="col-md-6">
+                    <h4 class="mb-3">Recent Orders</h4>
+                    {% if orders %}
+                        {% for order in orders %}
+                            <div class="order-card">
+                                <p><strong>Order ID:</strong> {{ order.id }}</p>
+                                <p><strong>Mobile:</strong> {{ order.product.name }}</p>
+                                <p><strong>Amount:</strong> ₹{{ order.total_price }}</p>
+                                <p><strong>Status:</strong> {{ order.status }}</p>
+                                <p><strong>Date:</strong> {{ order.date_ordered|date:"d M Y" }}</p>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <p>No orders found.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+<script>
+    // Example: alert when user clicks logout
+    document.querySelector(".btn-danger").addEventListener("click", function() {
+        alert("You are logging out!");
+    });
+</script>

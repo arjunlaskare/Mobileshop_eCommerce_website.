@@ -1,0 +1,32 @@
+{% extends 'templates/base.html' %}
+{% block content %}
+<h2>Payment Successful 🎉</h2>
+<p>Order ID: {{ payment.order_id }}</p>
+<p>Payment ID: {{ payment.payment_id }}</p>
+<p>Status: {{ payment.status }}</p>
+{% endblock %}
+
+
+<!-- templates/store/payment_success.html -->
+{% extends 'store/main.html' %}
+{% block content %}
+<div class="container py-5">
+  <h2>Payment Successful 🎉</h2>
+  <p><strong>Order ID:</strong> {{ payment.order_id }}</p>
+  <p><strong>Payment ID:</strong> {{ payment.payment_id }}</p>
+  <p><strong>Amount:</strong> ₹{{ payment.amount_rupees }}</p>
+  <p><strong>Status:</strong> {{ payment.status }}</p>
+</div>
+{% endblock %}
+
+
+<!-- templates/store/payment_failed.html -->
+{% extends 'store/main.html' %}
+{% block content %}
+<div class="container py-5">
+  <h2>Payment Failed ❌</h2>
+  <p>We couldn't verify your payment.</p>
+  {% if order_id %}<p><strong>Order ID:</strong> {{ order_id }}</p>{% endif %}
+  <a href="{% url 'create_razorpay_order' %}" class="btn btn-primary mt-3">Try Again</a>
+</div>
+{% endblock %}

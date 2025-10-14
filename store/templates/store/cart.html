@@ -1,0 +1,59 @@
+{% extends 'store/main.html' %}
+{% block content %}
+<div class="cart-container container mt-5">
+    <h2>Your Cart</h2>
+
+    {% if cart_items %}
+    <form method="post" action="{% url 'cart' %}">
+        {% csrf_token %}
+        <table class="table table-bordered mt-3">
+            <thead class="table-light">
+                <tr>
+                    <th>Image</th>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Subtotal</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for item in cart_items %}
+            <tr>
+                <td><img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" width="50"></td>
+                <td>{{ item.product.name }}</td>
+                <td>₹{{ item.product.price }}</td>
+                <td>
+                    <button type="submit" name="decrease" value="{{ item.id }}" class="btn btn-sm btn-warning">-</button>
+                    {{ item.quantity }}
+                    <button type="submit" name="increase" value="{{ item.id }}" class="btn btn-sm btn-success">+</button>
+                </td>
+                <td>₹{{ item.get_total }}</td>
+                <td>
+                    <button type="submit" name="remove" value="{{ item.id }}" class="btn btn-sm btn-danger">Remove</button>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </form>
+
+    <div class="text-end mb-3">
+        <strong>Total:</strong> ₹{{ cart_total }}
+    </div>
+
+    <div class="text-end">
+        <a href="{% url 'checkout' %}" class="btn btn-primary">Proceed to Checkout</a>
+
+        <!-- ✅ Buy Now as a separate form -->
+        <form method="post" action="{% url 'buy' %}" style="display: inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-success">Buy Now</button>
+        </form>
+    </div>
+
+    {% else %}
+    <p class="mt-4">Your cart is empty. <a href="{% url 'collections' %}">Continue Shopping</a></p>
+    {% endif %}
+</div>
+{% endblock %}

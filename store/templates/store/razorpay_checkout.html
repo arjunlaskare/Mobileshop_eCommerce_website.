@@ -1,0 +1,20 @@
+<h2>Checkout</h2>
+<p>Total Amount: ₹{{ total_amount }}</p>
+
+<form id="razorpay-form" method="POST" action="{% url 'payment_success' %}">
+    {% csrf_token %}
+    <script
+        src="https://checkout.razorpay.com/v1/checkout.js"
+        data-key="{{ razorpay_key }}"
+        data-amount="{{ amount_paise }}"
+        data-currency="INR"
+        data-order_id="{{ order_id }}"
+        data-buttontext="Pay with Razorpay"
+        data-name="Mobile Shop"
+        data-description="Order Payment"
+        data-prefill.name="{{ user.username }}"
+        data-prefill.email="{{ user.email }}"
+        data-theme.color="#3399cc">
+    </script>
+    <input type="hidden" name="hidden">
+</form>

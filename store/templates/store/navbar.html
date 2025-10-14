@@ -1,0 +1,188 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Arjun Mobile Shop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&family=Poppins:wght@600&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    .navbar-container {
+      background-image: url("{% static 'images/backgrpund_image.jpg' %}");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      padding: 20px 0;
+    }
+
+    .navbar {
+      background-color: rgba(255, 255, 255, 0.85);
+      border-radius: 10px;
+    }
+
+    .navbar-brand img {
+      border-radius: 5px;
+    }
+
+    #typing-animation {
+      font-family: 'Poppins', sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      margin-left: 10px;
+      white-space: nowrap;
+    }
+
+    /* Blinking cursor effect */
+    #typing-animation::after {
+      content: '|';
+      margin-left: 5px;
+      animation: blink 0.7s infinite;
+    }
+
+    @keyframes blink {
+      0% { opacity: 1; }
+      50% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    .nav-link {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      color: black !important;
+    }
+
+    .nav-link:hover {
+      color: #007bff !important;
+    }
+
+    .btn-link.nav-link {
+      color: black !important;
+      text-decoration: none;
+    }
+
+    .btn-link.nav-link:hover {
+      color: #007bff !important;
+      text-decoration: underline;
+    }
+
+    form.logout-form {
+      display: inline;
+    }
+  </style>
+</head>
+<body>
+
+<!-- 🖼 Background wrapper with image -->
+<div class="navbar-container">
+  <nav class="navbar navbar-expand-lg container">
+    <div class="container-fluid">
+      
+      <!-- Logo & Brand -->
+      <a class="navbar-brand d-flex align-items-center" href="{% url 'home' %}">
+        <img src="{% static 'images/logo.jpg' %}" width="120" height="60" alt="Logo" class="me-2">
+        <span id="typing-animation"></span>
+      </a>
+
+      <!-- Mobile Menu Button -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+              aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Navbar Links -->
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav align-items-center">
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'home' %}">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'collections' %}">Collections</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'contact' %}">Contact</a>
+          </li>
+
+          {% if user.is_authenticated %}
+          <li class="nav-item">
+            <form action="{% url 'logout' %}" method="post" class="logout-form">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-link nav-link">Logout</button>
+            </form>
+          </li>
+          {% else %}
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'login' %}">Login</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'register' %}">Register</a>
+          </li>
+          {% endif %}
+
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'cart' %}">
+              <i class="fas fa-shopping-cart"></i> Cart
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Typing Animation JS -->
+<script>
+  const typingAnimationElement = document.getElementById('typing-animation');
+  const typingTexts = [
+    'Arjun Mobile Shop ',
+    'Your One-Stop Mobile Solution ',
+    'Best Deals on Mobile Phones '
+  ];
+
+  let textIndex = 0;
+  let charIndex = 0;
+  let currentText = '';
+  let isDeleting = false;
+
+  function typeEffect() {
+    currentText = typingTexts[textIndex];
+
+    // Set color: black for first text, orange for others
+    typingAnimationElement.style.color = (textIndex === 0) ? "black" : "orange";
+
+    if (isDeleting) {
+      typingAnimationElement.textContent = currentText.substring(0, charIndex--);
+    } else {
+      typingAnimationElement.textContent = currentText.substring(0, charIndex++);
+    }
+
+    if (!isDeleting && charIndex === currentText.length) {
+      isDeleting = true;
+      setTimeout(typeEffect, 1500);
+      return;
+    } else if (isDeleting && charIndex === 0) {
+      isDeleting = false;
+      textIndex = (textIndex + 1) % typingTexts.length;
+    }
+
+    setTimeout(typeEffect, isDeleting ? 100 : 150);
+  }
+
+  typeEffect();
+</script>
+
+</body>
+</html>

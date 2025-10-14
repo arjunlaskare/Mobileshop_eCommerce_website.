@@ -1,0 +1,184 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pay Now - Mobile Shop</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url("{% static 'images/slider5.jpg' %}") no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+        h2, h3, h4 { color: #333; margin-bottom: 10px; }
+        .success { color: green; margin-bottom: 10px; }
+        .error { color: red; margin-bottom: 10px; }
+
+        /* Payment Options */
+        .payment-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 20px 0;
+            justify-content: center;
+        }
+        .payment-option {
+            border: 2px solid transparent;
+            padding: 6px;
+            border-radius: 10px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .payment-option img {
+            width: 110px;
+            height: auto;
+        }
+        .payment-option:hover {
+            transform: scale(1.05);
+        }
+        .payment-option.selected {
+            border-color: #007bff;
+            box-shadow: 0 0 10px rgba(0, 123, 255, 0.5);
+        }
+
+        /* Hidden payment sections */
+        .pay-now-btn {
+            display: none;
+            margin-top: 15px;
+        }
+
+        /* Button */
+        button {
+            padding: 12px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover { background-color: #0056b3; }
+
+        /* QR styling */
+        .qr-box {
+            text-align: center;
+            margin-top: 10px;
+        }
+        .qr-box img {
+            width: 220px;
+            height: 220px;
+            border: 2px solid #333;
+            border-radius: 10px;
+            padding: 8px;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Order Placed Successfully 🎉</h2>
+
+    {% if message %}<p class="success">{{ message }}</p>{% endif %}
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+    <h3>Total Amount: ₹{{ total_amount }}</h3>
+    <h4>Select Payment Method</h4>
+
+    <!-- Payment Method Options -->
+    <div class="payment-methods">
+        <div class="payment-option" data-method="razorpay">
+            <img src="{% static 'images/razorpay.png' %}" alt="Razorpay">
+        </div>
+        <div class="payment-option" data-method="phonepe">
+            <img src="{% static 'images/phonepe.png' %}" alt="PhonePe">
+        </div>
+        <div class="payment-option" data-method="gpay">
+            <img src="{% static 'images/gpay.png' %}" alt="Google Pay">
+        </div>
+        <div class="payment-option" data-method="paytm">
+            <img src="{% static 'images/paytm.png' %}" alt="Paytm">
+        </div>
+    </div>
+
+    <!-- Razorpay Checkout -->
+    <div class="pay-now-btn" id="pay-razorpay">
+        <form action="/payment-handler/" method="POST">
+            {% csrf_token %}
+            <script
+                src="https://checkout.razorpay.com/v1/checkout.js"
+                data-key="{{ razorpay_key_id }}"
+                data-amount="{{ razorpay_amount }}"
+                data-currency="INR"
+                data-name="Mobile Shop"
+                data-description="Payment"
+                data-image="{% static 'your_logo.png' %}"
+                data-prefill.name="{{ request.user.username }}"
+                data-theme.color="#3399cc">
+            </script>
+            <button type="submit">Pay with Razorpay</button>
+        </form>
+    </div>
+
+    <!-- QR Payments -->
+    <div class="pay-now-btn" id="pay-phonepe">
+        <h3>Pay Using PhonePe</h3>
+        <div class="qr-box">
+            <img src="{% static 'images/QR.jpg' %}" alt="PhonePe QR">
+            <p>Scan this QR using PhonePe</p>
+        </div>
+    </div>
+
+    <div class="pay-now-btn" id="pay-gpay">
+        <h3>Pay Using Google Pay</h3>
+        <div class="qr-box">
+            <img src="{% static 'images/QR.jpg' %}" alt="Google Pay QR">
+            <p>Scan this QR using Google Pay</p>
+        </div>
+    </div>
+
+    <div class="pay-now-btn" id="pay-paytm">
+        <h3>Pay Using Paytm</h3>
+        <div class="qr-box">
+            <img src="{% static 'images/QR.jpg' %}" alt="Paytm QR">
+            <p>Scan this QR using Paytm</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    const options = document.querySelectorAll('.payment-option');
+    const buttons = document.querySelectorAll('.pay-now-btn');
+
+    options.forEach(option => {
+        option.addEventListener('click', () => {
+            options.forEach(o => o.classList.remove('selected'));
+            buttons.forEach(btn => btn.style.display = 'none');
+
+            option.classList.add('selected');
+            const method = option.getAttribute('data-method');
+            document.getElementById('pay-' + method).style.display = 'block';
+        });
+    });
+</script>
+</body>
+</html>

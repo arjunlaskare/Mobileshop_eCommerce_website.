@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Redirecting to PhonePe</title>
+</head>
+<body>
+    <h2>Redirecting to PhonePe...</h2>
+    <p>If you are not redirected automatically, <a id="payLink" href="{{ upi_url }}">click here</a>.</p>
+
+    <script>
+        window.location.href = "{{ upi_url }}";
+    </script>
+</body>
+</html>

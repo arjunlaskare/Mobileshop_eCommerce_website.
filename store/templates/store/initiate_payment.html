@@ -1,0 +1,58 @@
+<!-- templates/payment_app/payment.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pay with UPI or Razorpay</title>
+</head>
+<body>
+    <h2>Choose a Payment Method</h2>
+
+    <!-- ✅ Static UPI QR -->
+    <section>
+        <h3>Pay via UPI (Google Pay, PhonePe, Paytm)</h3>
+        <img src="https://upiqr.in/api/qr?name=Shop&upi=yourupi@upi&amount=500&note=Order123" alt="UPI QR" width="300">
+        <p>Scan this QR with any UPI app or</p>
+        <a href="upi://pay?pa=yourupi@upi&pn=Shop&am=500&cu=INR&tn=Order123">Click here to open UPI App</a>
+    </section>
+
+    <hr>
+
+    <!-- ✅ Razorpay Section -->
+    <section>
+        <h2>Pay ₹{{ total_price }}</h2>
+
+        {% if payment %}
+          <h4>Pay ₹{{ payment.amount|floatformat:-2 }}</h4>
+         <form>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"
+          data-key="{{ key_id }}"
+          data-amount="{{ payment.amount }}"
+          data-currency="INR"
+          data-order_id="{{ payment.id }}"
+          data-buttontext="Pay Now"
+          data-name="Mobile Shop"
+          data-description="Online Order"
+          data-theme.color="#F37254">
+  </script>
+</form>
+        {% else %}
+          <form method="POST">
+            {% csrf_token %}
+            <label>Enter amount:</label>
+            <input type="number" name="amount" required>
+            <button type="submit">Pay with Razorpay</button>
+          </form>
+        {% endif %}
+    </section>
+</body>
+</html>
+
+
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="name" placeholder="Your Name" required><br>
+    <input type="email" name="email" placeholder="Email" required><br>
+    <input type="text" name="phone" placeholder="Phone" required><br>
+    <input type="number" name="amount" placeholder="Amount" required><br>
+    <button type="submit">Pay Now</button>
+</form>

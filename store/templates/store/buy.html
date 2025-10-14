@@ -1,0 +1,95 @@
+{% extends 'store/main.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    body {
+        background-image: url("https://images.unsplash.com/photo-1581291519195-ef11498d1cf5?auto=format&fit=crop&w=1470&q=80");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+    }
+
+    .container {
+        background-color: rgba(255, 255, 255, 0.96);
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+        margin-top: 40px;
+    }
+
+    h2 {
+        color: #007bff;
+    }
+
+    .total-price {
+        font-weight: bold;
+        font-size: 18px;
+        margin-top: 15px;
+        text-align: right;
+    }
+</style>
+
+<div class="container mt-5">
+    <h2 class="mb-4">Confirm Your Order</h2>
+
+    <form method="post" action="{% url 'buy' %}" id="buy-form">
+        {% csrf_token %}
+        <div class="row">
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label class="form-label">First Name</label>
+                    <input type="text" name="first_name" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Last Name</label>
+                    <input type="text" name="last_name" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Mobile Number</label>
+                    <input type="text" name="mobile" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Address</label>
+                    <textarea name="address" class="form-control" rows="3" required></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">City</label>
+                    <input type="text" name="city" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Pincode</label>
+                    <input type="text" name="pincode" class="form-control" required pattern="\d{6}" title="Enter 6-digit pincode">
+                </div>
+
+                <div class="form-check mt-3">
+                    <input class="form-check-input" type="radio" name="payment_method" value="COD" id="cod" checked>
+                    <label class="form-check-label" for="cod">Cash on Delivery</label>
+                </div>
+
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="payment_method" value="Online" id="online">
+                    <label class="form-check-label" for="online">Online Payment (Razorpay)</label>
+                </div>
+
+                {% if total_price %}
+                    <div class="total-price">Total: ₹{{ total_amount }}</div>
+                {% endif %}
+
+                <button type="submit" class="btn btn-success mt-4">Place Order</button>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+
+<script>
+document.getElementById("buy-form").addEventListener("submit", function(event) {
+    let mobile = document.querySelector("input[name='mobile']").value;
+    if (mobile.length != 10) {
+        alert("Enter a valid 10-digit mobile number");
+        event.preventDefault();
+    }
+});
+</script>

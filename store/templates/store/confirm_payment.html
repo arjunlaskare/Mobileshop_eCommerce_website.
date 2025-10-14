@@ -1,0 +1,35 @@
+<!-- templates/store/confirm_payment.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Confirm Payment</title>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+    <h2>Confirm Payment</h2>
+    <button id="rzp-button">Pay ₹{{ amount|floatformat:2 }}</button>
+
+    <script>
+        var options = {
+            "key": "{{ razorpay_key }}",
+            "amount": "{{ amount }}",
+            "currency": "INR",
+            "name": "{{ name }}",
+            "description": "Mobile Shop Payment",
+            "handler": function (response){
+                alert("Payment successful!");
+                window.location.href = "{% url 'payment_success' %}";
+            },
+            "theme": {
+                "color": "#3399cc"
+            }
+        };
+
+        var rzp1 = new Razorpay(options);
+        document.getElementById('rzp-button').onclick = function(e){
+            rzp1.open();
+            e.preventDefault();
+        }
+    </script>
+</body>
+</html>

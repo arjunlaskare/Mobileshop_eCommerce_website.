@@ -1,0 +1,115 @@
+{% extends 'store/main.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    body {
+        background-image: url("https://images.unsplash.com/photo-1512499617640-c2f999098140?auto=format&fit=crop&w=1470&q=80");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .checkout-container {
+        background-color: rgba(255, 255, 255, 0.97);
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+        margin-top: 50px;
+        margin-bottom: 50px;
+    }
+    h2, h5 { color: #007bff; }
+    .form-control:focus { border-color: #007bff; box-shadow: none; }
+    .btn-razorpay {
+        background-color: #072654;
+        color: white;
+        font-size: 16px;
+        font-weight: 600;
+        border: none;
+        border-radius: 8px;
+        padding: 10px;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        transition: 0.3s ease-in-out;
+    }
+    .btn-razorpay:hover {
+        background-color: #0a3b80;
+    }
+    .razorpay-logo {
+        height: 22px;
+    }
+</style>
+
+<div class="container checkout-container">
+    <h2 class="mb-4 text-center">Checkout</h2>
+
+    <form method="post" action="{% url 'pay_now' %}">
+        {% csrf_token %}
+        <div class="row">
+            <!-- Billing Info -->
+            <div class="col-md-6">
+                <h5>Customer Details</h5>
+                <div class="mb-3">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" name="full_name" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="email" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Mobile Number</label>
+                    <input type="text" name="phone" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Shipping Address</label>
+                    <textarea name="address" class="form-control" rows="3" required></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">City</label>
+                    <input type="text" name="city" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Pincode</label>
+                    <input type="text" name="pincode" class="form-control" required>
+                </div>
+            </div>
+
+            <!-- Order Summary & Payment -->
+            <div class="col-md-6">
+                <h5>Order Summary</h5>
+                {% if cart_items %}
+                    <ul class="list-group mb-3">
+                        {% for item in cart_items %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {{ item.product.name }} x {{ item.quantity }}
+                            <span>₹{{ item.product.price|floatformat:2 }}</span>
+                        </li>
+                        {% endfor %}
+                        <li class="list-group-item d-flex justify-content-between">
+                            <strong>Total Amount</strong>
+                            <strong>₹{{ total_price|floatformat:2 }}</strong>
+                        </li>
+                    </ul>
+                {% else %}
+                    <p>Your cart is empty.</p>
+                {% endif %}
+
+                <!-- Razorpay Payment Button -->
+                <form method="POST" action="{% url 'razorpay_payment' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-razorpay">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/8/89/Razorpay_logo.svg" 
+                             alt="Razorpay" class="razorpay-logo">
+                        Pay with Razorpay
+                    </button>
+                </form>
+
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}

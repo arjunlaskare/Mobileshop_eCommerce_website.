@@ -1,0 +1,53 @@
+{% extends 'templates/base.html' %}
+
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Page</title>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+
+<h2>Pay with Razorpay</h2>
+
+<form id="rzp-form" method="POST" action="{% url 'payment_success' %}">
+    {% csrf_token %}
+    <input type="hidden" name="razorpay_payment_id" id="razorpay_payment_id">
+    <input type="hidden" name="razorpay_order_id" id="razorpay_order_id">
+    <input type="hidden" name="razorpay_signature" id="razorpay_signature">
+</form>
+
+<form>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"
+          data-key="{{ key_id }}"
+          data-amount="{{ amount }}"
+          data-currency="INR"
+          data-order_id="{{ order_id }}"
+          data-buttontext="Pay Now"
+          data-name="Arjun Mobile Shop"
+          data-description="Test Transaction"
+          data-theme.color="#F37254">
+  </script>
+</form>
+
+
+
+<hr>
+
+<h2>Pay with PhonePe</h2>
+<p>Click below to pay directly using UPI</p>
+<img src="{% static 'images/phonepe.png' %}" 
+     alt="PhonePe" 
+     style="cursor:pointer;width:150px;"
+     onclick="window.location.href='upi://pay?pa=8830120371@ibl&pn=My%20Mobile%20Shop&am=1500&cu=INR'">
+<!-- 
+    pa = UPI ID (Replace with your own)
+    pn = Payee Name
+    am = Amount in INR
+    cu = Currency
+-->
+
+</body>
+</html>
